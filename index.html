@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitreon: 2000s desktop theme for Windows</title>
+<meta name="description" content="Vitreon brings the glassy, glowing look of the 2000s to Windows 10/11: orbital menu, wave dock, glass widgets and Winamp skins.">
+<meta property="og:title" content="Vitreon: 2000s desktop theme for Windows">
+<meta property="og:description" content="Orbital menu, wave dock, glass widgets and Winamp skins. 2000s nostalgia on your Windows desktop.">
+<meta property="og:image" content="img/poster.jpg">
+<link rel="icon" href="img/barra-esfera.png">
+<style>
+  /* ===== configuracao: link da compra (Lemon Squeezy) e e-mail de contato ===== */
+  @font-face { font-family: "Orbitron"; src: url("fonts/Orbitron.ttf") format("truetype"); font-weight: 400 900; }
+  :root {
+    --bg: #050805; --bg2: #0c140a; --card: #10180d; --line: #26361d;
+    --green: #b6ff2e; --green2: #7fd40f; --text: #e8f3dc; --muted: #9db08d;
+    --r: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { overflow-x: hidden; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif;
+    background-image: radial-gradient(ellipse 90% 60% at 50% -10%, #173606 0%, transparent 60%);
+    background-repeat: no-repeat;
+  }
+  a { color: var(--green); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  .orb { font-family: "Orbitron", sans-serif; letter-spacing: .08em; }
+
+  header { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; gap: 12px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; color: #f6ffe4; text-decoration: none; }
+  .logo img { width: 34px; height: 34px; object-fit: cover; border-radius: 50%; object-position: 15% 50%; }
+  .langs { display: flex; gap: 6px; }
+  .langs button {
+    background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 999px;
+    padding: 4px 12px; font: 600 13px "Orbitron", sans-serif; cursor: pointer;
+  }
+  .langs button.on { border-color: var(--green); color: var(--green); }
+
+  .hero { text-align: center; padding: 40px 0 24px; }
+  .hero h1 {
+    font-family: "Orbitron", sans-serif; font-size: clamp(48px, 11vw, 112px); margin: 0; line-height: 1;
+    color: #f6ffe4; letter-spacing: .1em; text-shadow: 0 0 24px rgba(182,255,46,.55), 0 0 4px rgba(182,255,46,.8);
+  }
+  .hero .tag { overflow-wrap: anywhere; font-family: "Orbitron", sans-serif; color: var(--green); letter-spacing: .25em; font-size: clamp(13px, 2.4vw, 18px); margin: 18px 0 8px; }
+  .hero p.lead { color: var(--muted); max-width: 680px; margin: 10px auto 28px; font-size: 18px; }
+  .cta { display: inline-flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+  .btn {
+    display: inline-block; background: var(--green); color: #0b1a02; text-decoration: none; border-radius: 999px;
+    padding: 14px 34px; font: 700 16px "Orbitron", sans-serif; letter-spacing: .1em;
+    box-shadow: 0 0 28px rgba(182,255,46,.35); border: 0; cursor: pointer;
+  }
+  .btn:hover { background: #d9ff6a; }
+  .btn.ghost { background: transparent; color: var(--green); border: 1.5px solid var(--green); box-shadow: none; }
+  .price { color: var(--muted); font-size: 15px; }
+  .price b { color: #f6ffe4; font-size: 20px; }
+
+  .video {
+    margin: 36px auto 0; max-width: 1000px; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line);
+    box-shadow: 0 0 0 6px #121a10, 0 0 60px rgba(182,255,46,.18); background: #000;
+  }
+  .video video { display: block; width: 100%; height: auto; }
+
+  section { padding: 64px 0 8px; }
+  h2 { font-family: "Orbitron", sans-serif; letter-spacing: .12em; font-size: clamp(22px, 4vw, 30px); margin: 0 0 8px; color: #f6ffe4; }
+  h2 + .sub { color: var(--muted); margin: 0 0 28px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 18px; }
+  .card { background: linear-gradient(180deg, var(--card), var(--bg2)); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+  .card .pic { height: 190px; display: flex; align-items: center; justify-content: center; background: #060a05; padding: 14px; }
+  .card .pic img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .card .body { padding: 16px 18px 20px; }
+  .card h3 { margin: 0 0 6px; font-family: "Orbitron", sans-serif; font-size: 15px; letter-spacing: .1em; color: var(--green); }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .wide { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; }
+  .wide img { width: 100%; border-radius: var(--r); border: 1px solid var(--line); }
+  ul.ticks { list-style: none; padding: 0; margin: 0; }
+  ul.ticks li { padding: 8px 0 8px 30px; position: relative; border-bottom: 1px solid #141e10; }
+  ul.ticks li::before { content: ""; position: absolute; left: 4px; top: 16px; width: 12px; height: 12px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+
+  .buybox { text-align: center; background: linear-gradient(180deg, #122208, #070c05); border: 1px solid #355a12; border-radius: 24px; padding: 40px 20px; }
+  .buybox .big { font-family: "Orbitron", sans-serif; font-size: 44px; color: #f6ffe4; margin: 6px 0; }
+  .buybox small { display: block; color: var(--muted); margin-top: 14px; }
+
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+
+  footer { padding: 56px 0 40px; color: var(--muted); font-size: 14px; text-align: center; }
+  footer .links { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
+
+  @media (max-width: 760px) {
+    .wide { grid-template-columns: 1fr; }
+    header .logo span { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo orb" href="#"><img src="img/barra-esfera.png" alt=""><span>VITREON</span></a>
+    <div class="langs">
+      <button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="es">ES</button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1>VITREON</h1>
+    <div class="tag" data-t="tag"></div>
+    <p class="lead" data-t="lead"></p>
+    <div class="cta">
+      <a class="btn buy" href="#buy" data-t="buy"></a>
+      <span class="price"><b>US$ 7.99</b> · <span data-t="once"></span></span>
+    </div>
+    <div class="video"><video id="vid" controls playsinline muted autoplay loop poster="img/poster.jpg" preload="metadata"></video></div>
+  </div>
+
+  <section>
+    <h2 data-t="f_title"></h2>
+    <p class="sub" data-t="f_sub"></p>
+    <div class="grid">
+      <div class="card"><div class="pic"><img src="img/menu-orbital.png" alt="" loading="lazy"></div><div class="body"><h3 data-t="f1h"></h3><p data-t="f1p"></p></div></div>
+      <div class="card"><div class="pic"><img src="img/dock.png" alt="" loading="lazy"></div><div class="body"><h3 data-t="f2h"></h3><p data-t="f2p"></p></div></div>
+      <div class="card"><div class="pic"><img src="img/barra.png" alt="" loading="lazy"></div><div class="body"><h3 data-t="f3h"></h3><p data-t="f3p"></p></div></div>
+      <div class="card"><div class="pic"><img src="img/sistema.png" alt="" loading="lazy"></div><div class="body"><h3 data-t="f4h"></h3><p data-t="f4p"></p></div></div>
+      <div class="card"><div class="pic"><img src="img/visualizador.png" alt="" loading="lazy"></div><div class="body"><h3 data-t="f5h"></h3><p data-t="f5p"></p></div></div>
+      <div class="card"><div class="pic"><img src="img/winamp.png" alt="" loading="lazy"></div><div class="body"><h3 data-t="f6h"></h3><p data-t="f6p"></p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wide">
+      <img src="img/capa.jpg" alt="" loading="lazy">
+      <div>
+        <h2 data-t="s_title"></h2>
+        <ul class="ticks">
+          <li data-t="s1"></li><li data-t="s2"></li><li data-t="s3"></li><li data-t="s4"></li><li data-t="s5"></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="buy">
+    <div class="buybox">
+      <div class="tag orb" style="color:var(--green);letter-spacing:.25em" data-t="b_title"></div>
+      <div class="big">US$ 7.99</div>
+      <p data-t="b_desc" style="color:var(--muted);max-width:560px;margin:0 auto 22px"></p>
+      <a class="btn buy" href="#" data-t="buy"></a>
+      <small data-t="b_req"></small>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-t="q_title"></h2>
+    <details><summary data-t="q1"></summary><p data-t="a1"></p></details>
+    <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
+    <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
+    <details><summary data-t="q4"></summary><p data-t="a4"></p></details>
+    <details id="refund"><summary data-t="q5"></summary><p data-t="a5"></p></details>
+  </section>
+
+  <footer>
+    <div class="links">
+      <a href="#refund" data-t="refund"></a>
+      <a class="mail" href="#" data-t="contact"></a>
+    </div>
+    <div data-t="foot"></div>
+    <div style="margin-top:6px;font-size:12px">Windows and Winamp are trademarks of their respective owners. Vitreon is an independent product.</div>
+  </footer>
+</div>
+
+<script>
+  // ===== preencher: link de compra do Lemon Squeezy e e-mail de contato =====
+  const BUY_URL = "";            // ex.: https://SUA-LOJA.lemonsqueezy.com/buy/xxxxxxxx
+  const CONTACT = "";            // ex.: contato@seudominio.com
+
+  const T = {
+    en: {
+      tag: "2000s NOSTALGIA ON YOUR DESKTOP",
+      lead: "Remember when your PC looked like a game console? Vitreon brings back the glassy, glowing look of the 2000s to Windows 10 and 11, without changing your system.",
+      buy: "GET VITREON", once: "one-time purchase", soon: "COMING SOON",
+      f_title: "WHAT YOU GET", f_sub: "Everything below is included in a single purchase.",
+      f1h: "ORBITAL MENU", f1p: "Your apps and folders on a wheel of orbs. Spin it with the mouse wheel and open with one click.",
+      f2h: "WAVE-EFFECT DOCK", f2p: "Favorites or open programs, with icons in your theme color and a wave as you move the mouse.",
+      f3h: "TASKBAR AND START MENU", f3p: "A Vitreon taskbar in place of the Windows one and its own Start menu with search. The orb steps aside when a window needs the space.",
+      f4h: "SYSTEM WIDGETS", f4p: "Clock, CPU, GPU, memory and network in glass widgets you can place and resize anywhere.",
+      f5h: "AUDIO VISUALIZER", f5p: "A ring of bars that reacts to whatever is playing on your PC, in your theme color.",
+      f6h: "WINAMP SKINS INCLUDED", f6p: "Matching skins for Winamp, installed with one click from the Manager.",
+      s_title: "SAFE BY DESIGN",
+      s1: "No administrator rights needed.", s2: "Close Vitreon and Windows goes back exactly to how it was.",
+      s3: "Respects company policy locks on work PCs.", s4: "7 color themes and 2 menu styles, all in the Manager.",
+      s5: "Illustrated PDF manual in English, Portuguese and Spanish.",
+      b_title: "ONE PURCHASE · 3 PCs", b_desc: "Instant download and a license key by email. Activate on up to 3 PCs; move it to a new PC anytime from the Manager.",
+      b_req: "Requires Windows 10 or 11 (64-bit). Internet needed only to activate.",
+      q_title: "FAQ",
+      q1: "Does it change my Windows settings?", a1: "No. Vitreon draws its own desktop on top of Windows. When you close it, everything is back as it was.",
+      q2: "Do I need internet?", a2: "Only once, to activate your license key. After that it works offline.",
+      q3: "Can I use it on more than one PC?", a3: "Yes, on up to 3 PCs per purchase. To switch PCs, release the old one in Manager > License.",
+      q4: "How do I uninstall?", a4: "From Windows Settings > Apps, like any other program.",
+      q5: "Refund policy", a5: "If Vitreon doesn't work on your PC, email us within 14 days of purchase for a full refund.",
+      refund: "Refund policy", contact: "Contact", foot: "© 2026 Vitreon. All rights reserved.",
+    },
+    pt: {
+      tag: "A NOSTALGIA DOS ANOS 2000 NO SEU DESKTOP",
+      lead: "Lembra quando o PC tinha cara de console? O Vitreon traz de volta o visual de vidro e brilho dos anos 2000 para o Windows 10 e 11, sem mexer no seu sistema.",
+      buy: "QUERO O VITREON", once: "pagamento único", soon: "EM BREVE",
+      f_title: "O QUE VEM", f_sub: "Tudo abaixo vem numa compra só.",
+      f1h: "MENU ORBITAL", f1p: "Seus programas e pastas numa roda de esferas. Gire com a rodinha e abra com um clique.",
+      f2h: "DOCK COM EFEITO DE ONDA", f2p: "Favoritos ou programas abertos, com ícones na cor do tema e uma onda quando o mouse passa.",
+      f3h: "BARRA E MENU INICIAR", f3p: "Barra de tarefas Vitreon no lugar da do Windows e menu Iniciar próprio com busca. A esfera sai da frente quando uma janela precisa do espaço.",
+      f4h: "WIDGETS DE SISTEMA", f4p: "Relógio, CPU, GPU, memória e rede em widgets de vidro que você posiciona e redimensiona.",
+      f5h: "VISUALIZADOR DE ÁUDIO", f5p: "Um anel de barras que reage ao que estiver tocando no PC, na cor do tema.",
+      f6h: "SKINS DO WINAMP INCLUÍDAS", f6p: "Skins no mesmo visual para o Winamp, instaladas com um clique no Gerenciador.",
+      s_title: "SEGURO POR PADRÃO",
+      s1: "Não precisa de administrador.", s2: "Fechou o Vitreon, o Windows volta exatamente ao normal.",
+      s3: "Respeita as travas da empresa em PCs corporativos.", s4: "7 temas de cor e 2 estilos de menu, tudo no Gerenciador.",
+      s5: "Manual ilustrado em PDF em português, inglês e espanhol.",
+      b_title: "UMA COMPRA · 3 PCs", b_desc: "Download na hora e chave de licença por e-mail. Ative em até 3 PCs e troque de PC quando quiser pelo Gerenciador.",
+      b_req: "Requer Windows 10 ou 11 (64 bits). Internet só para ativar.",
+      q_title: "PERGUNTAS FREQUENTES",
+      q1: "Ele muda as configurações do meu Windows?", a1: "Não. O Vitreon desenha o próprio desktop por cima do Windows. Fechou, tudo volta como era.",
+      q2: "Preciso de internet?", a2: "Só uma vez, para ativar a chave. Depois funciona offline.",
+      q3: "Posso usar em mais de um PC?", a3: "Sim, em até 3 PCs por compra. Para trocar, libere o PC antigo em Gerenciador > Licença.",
+      q4: "Como desinstalo?", a4: "Em Configurações do Windows > Aplicativos, como qualquer programa.",
+      q5: "Política de reembolso", a5: "Se o Vitreon não funcionar no seu PC, mande um e-mail em até 14 dias da compra e devolvemos o valor.",
+      refund: "Reembolso", contact: "Contato", foot: "© 2026 Vitreon. Todos os direitos reservados.",
+    },
+    es: {
+      tag: "LA NOSTALGIA DE LOS 2000 EN TU ESCRITORIO",
+      lead: "¿Recuerdas cuando el PC parecía una consola? Vitreon trae de vuelta el look de vidrio y brillo de los 2000 a Windows 10 y 11, sin tocar tu sistema.",
+      buy: "QUIERO VITREON", once: "pago único", soon: "PRÓXIMAMENTE",
+      f_title: "QUÉ INCLUYE", f_sub: "Todo lo de abajo viene en una sola compra.",
+      f1h: "MENÚ ORBITAL", f1p: "Tus programas y carpetas en una rueda de esferas. Gírala con la rueda del mouse y abre con un clic.",
+      f2h: "DOCK CON EFECTO DE ONDA", f2p: "Favoritos o programas abiertos, con iconos en el color del tema y una onda al pasar el mouse.",
+      f3h: "BARRA Y MENÚ INICIO", f3p: "Barra de tareas Vitreon en lugar de la de Windows y menú Inicio propio con búsqueda. La esfera se aparta cuando una ventana necesita el espacio.",
+      f4h: "WIDGETS DEL SISTEMA", f4p: "Reloj, CPU, GPU, memoria y red en widgets de vidrio que colocas y redimensionas.",
+      f5h: "VISUALIZADOR DE AUDIO", f5p: "Un anillo de barras que reacciona a lo que suena en tu PC, en el color del tema.",
+      f6h: "SKINS DE WINAMP INCLUIDOS", f6p: "Skins a juego para Winamp, instalados con un clic desde el Administrador.",
+      s_title: "SEGURO POR DISEÑO",
+      s1: "No necesita administrador.", s2: "Cierras Vitreon y Windows vuelve exactamente a como estaba.",
+      s3: "Respeta los bloqueos de la empresa en PCs corporativos.", s4: "7 temas de color y 2 estilos de menú, todo en el Administrador.",
+      s5: "Manual ilustrado en PDF en español, inglés y portugués.",
+      b_title: "UNA COMPRA · 3 PCs", b_desc: "Descarga inmediata y clave de licencia por correo. Actívalo en hasta 3 PCs y cambia de PC cuando quieras desde el Administrador.",
+      b_req: "Requiere Windows 10 u 11 (64 bits). Internet solo para activar.",
+      q_title: "PREGUNTAS FRECUENTES",
+      q1: "¿Cambia la configuración de mi Windows?", a1: "No. Vitreon dibuja su propio escritorio sobre Windows. Al cerrarlo, todo vuelve a como estaba.",
+      q2: "¿Necesito internet?", a2: "Solo una vez, para activar la clave. Después funciona sin conexión.",
+      q3: "¿Puedo usarlo en más de un PC?", a3: "Sí, en hasta 3 PCs por compra. Para cambiar, libera el PC anterior en Administrador > Licencia.",
+      q4: "¿Cómo lo desinstalo?", a4: "En Configuración de Windows > Aplicaciones, como cualquier programa.",
+      q5: "Política de reembolso", a5: "Si Vitreon no funciona en tu PC, escríbenos dentro de los 14 días de la compra y te devolvemos el dinero.",
+      refund: "Reembolso", contact: "Contacto", foot: "© 2026 Vitreon. Todos los derechos reservados.",
+    },
+  };
+  const VIDEO = { en: "vitreon-EN.mp4", pt: "vitreon.mp4", es: "vitreon-ES.mp4" };
+
+  function setLang(l) {
+    const t = T[l] || T.en;
+    document.documentElement.lang = l;
+    document.querySelectorAll("[data-t]").forEach(e => { if (t[e.dataset.t] !== undefined) e.textContent = t[e.dataset.t]; });
+    document.querySelectorAll(".langs button").forEach(b => b.classList.toggle("on", b.dataset.lang === l));
+    document.querySelectorAll("a.buy").forEach(a => {
+      if (BUY_URL) { a.href = BUY_URL; } else { a.href = "#buy"; if (a.closest(".buybox")) a.textContent = t.soon; }
+    });
+    const v = document.getElementById("vid");
+    if (!v.src.endsWith(VIDEO[l])) { v.src = VIDEO[l]; v.play().catch(() => {}); }
+    try { localStorage.setItem("vitreon-lang", l); } catch (e) {}
+  }
+  document.querySelectorAll(".langs button").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+  const mail = document.querySelector("a.mail");
+  if (CONTACT) mail.href = "mailto:" + CONTACT; else mail.style.display = "none";
+  let start = "en";
+  try { start = localStorage.getItem("vitreon-lang") || ""; } catch (e) {}
+  if (!T[start]) { const n = (navigator.language || "en").slice(0, 2); start = T[n] ? n : "en"; }
+  setLang(start);
+</script>
+</body>
+</html>
